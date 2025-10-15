@@ -1,0 +1,75 @@
+
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>أثير — شات بوت سعودي ذكي</title>
+  <meta name="description" content="أثير — شات بوت سعودي ذكي، لطيف، أنثوي، يجيب على الأسئلة المخصصة ويبدع في المحادثة.">
+  <meta property="og:title" content="أثير — شات بوت سعودي ذكي" />
+  <meta property="og:description" content="أثير يساعدك بالإجابات المخصصة ويبدع في المحادثة بلطف وذكاء." />
+  <meta property="og:type" content="website" />
+  <meta property="og:image" content="URL_للصورة_لو_تحبين" />
+  <meta property="og:url" content="رابط_الموقع_بعد_الرفع" />
+
+  <style>
+    body { font-family: "Tajawal", sans-serif; background:#f4f4f9; margin:0; padding:20px; color:#222; }
+    .container { max-width:720px; margin:24px auto; background:#fff; border-radius:12px; box-shadow:0 8px 30px rgba(0,0,0,0.06); padding:18px; }
+    h1 { color:#5B3A7D; margin:0 0 12px 0; font-size:22px; }
+    #chatBox { height:460px; overflow:auto; border:1px solid #eee; padding:12px; border-radius:10px; background:#fbfbff; text-align:right; }
+    .msg { margin:10px 0; display:flex; }
+    .msg.user { justify-content:flex-end; }
+    .msg.bot  { justify-content:flex-start; }
+    .bubble { max-width:85%; padding:10px 14px; border-radius:12px; line-height:1.45; word-break:break-word; }
+    .bubble.user { background:#e9dbf5; color:#2b0b3a; align-self:flex-end; border-bottom-right-radius:4px; }
+    .bubble.bot  { background:#f1f1f4; color:#222; align-self:flex-start; border-bottom-left-radius:4px; position:relative; }
+    .controls { display:flex; gap:8px; margin-top:14px; }
+    input[type="text"] { flex:1; padding:10px; border-radius:8px; border:1px solid #ddd; font-size:15px; }
+    button { background:#5B3A7D; color:white; border:none; padding:10px 14px; border-radius:8px; cursor:pointer; font-size:14px; }
+    button.secondary { background:#fff; color:#5B3A7D; border:1px solid #e1d7ee; padding:8px 10px; cursor:pointer; }
+    .quick-questions { margin-top:12px; display:flex; flex-wrap:wrap; gap:8px; }
+    .key-area { margin-top:14px; font-size:13px; color:#555; }
+    .small { font-size:12px; color:#888; margin-top:6px; }
+    .info { font-size:13px; color:#666; margin-top:8px; }
+    .stars-container { display:inline-flex; align-items:center; gap:6px; margin-right:8px; }
+    .star { font-size:16px; display:inline-block; animation: starAnim 1s infinite; color:#FFD700; }
+    .star:nth-child(2){ animation-delay:0.12s; color:#FF69B4; }
+    .star:nth-child(3){ animation-delay:0.24s; color:#ADFF2F; }
+    .star:nth-child(4){ animation-delay:0.36s; color:#1E90FF; }
+    .star:nth-child(5){ animation-delay:0.48s; color:#FF8C00; }
+    @keyframes starAnim {
+      0%,100% { transform: translateY(0) scale(1); opacity:1; }
+      50% { transform: translateY(-6px) scale(1.25); opacity:0.85; }
+    }
+    .creative-text { font-weight:600; margin-right:6px; }
+    @media (max-width:480px){
+      .container { padding:14px; margin:12px; }
+      #chatBox { height:380px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1>أثير 💜</h1>
+    <div id="chatBox" aria-live="polite"></div>
+    <div class="controls">
+      <input id="userInput" type="text" placeholder="اكتب سؤالك أو اختَر سؤال سريع..." />
+      <button id="sendBtn">➤</button>
+    </div>
+    <div class="quick-questions" id="quickQs"></div>
+    <div class="key-area">
+      <div><strong>تجهيز المفتاح (اختياري محلي):</strong></div>
+      <div class="info">أنشئي ملف <code>config.js</code> في نفس المجلد يحتوي على: <code>window.OPENAI_API_KEY = "YOUR_OPENAI_KEY_HERE";</code></div>
+      <div style="display:flex; gap:8px; margin-top:8px;">
+        <input id="tempKey" type="text" placeholder="ألصق مفتاح OpenAI مؤقتاً هنا (اختياري)" />
+        <button id="setKeyBtn" class="secondary">حفظ مؤقت</button>
+        <button id="clearKeyBtn" class="secondary">مسح المفتاح</button>
+      </div>
+      <div class="small">ملاحظة: المفتاح لا يُرسل للخادم، يُستخدم محلياً فقط.</div>
+    </div>
+  </div>
+  <!-- يجب وضع السكربتات هنا بعد كل العناصر -->
+   <script src="config.js"></script>
+  <script src="ather.js"></script>
+</body>
+</html>
